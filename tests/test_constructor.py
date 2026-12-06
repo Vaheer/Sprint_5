@@ -13,6 +13,7 @@ class TestConstructor:
 
         sauces_tab = wait.until(EC.element_to_be_clickable(MainPageLocators.SAUCES_TAB))
         sauces_tab.click()
+        wait.until(lambda d: 'tab_tab_type_current' in sauces_tab.get_attribute('class'))
 
         assert 'tab_tab_type_current' in sauces_tab.get_attribute('class')
 
@@ -22,6 +23,7 @@ class TestConstructor:
 
         fillings_tab = wait.until(EC.element_to_be_clickable(MainPageLocators.FILLINGS_TAB))
         fillings_tab.click()
+        wait.until(lambda d: 'tab_tab_type_current' in fillings_tab.get_attribute('class'))
 
         assert 'tab_tab_type_current' in fillings_tab.get_attribute('class')
 
@@ -29,11 +31,13 @@ class TestConstructor:
         driver.get(BASE_URL)
         wait = WebDriverWait(driver, 5)
 
-        # Сначала переключаемся на «Соусы», потому что «Булки» выбраны по умолчанию
+        # Сначала переключаемся на «Соусы» и ждём завершения скролла, т.к. «Булки» выбраны по умолчанию
         sauces_tab = wait.until(EC.element_to_be_clickable(MainPageLocators.SAUCES_TAB))
         sauces_tab.click()
+        wait.until(lambda d: 'tab_tab_type_current' in sauces_tab.get_attribute('class'))
 
         buns_tab = wait.until(EC.element_to_be_clickable(MainPageLocators.BUNS_TAB))
         buns_tab.click()
+        wait.until(lambda d: 'tab_tab_type_current' in buns_tab.get_attribute('class'))
 
         assert 'tab_tab_type_current' in buns_tab.get_attribute('class')
